@@ -22,8 +22,26 @@ def impurity(labels):
     gini_score = 1 - sum_probability
     return gini_score
 
-# Step 2 - split_dataset (not yet solved)
-# TODO: implement
+# Step 2 - split_dataset
+import numpy as np
+
+def split_dataset(features, labels, feature_index, threshold):
+    # TODO: partition rows into left (feature <= threshold) and right (feature > threshold)
+    lX = [] # left_features
+    rX = [] # right features
+    left_labels = []
+    right_labels = []
+    for index,row in enumerate(features):
+        if row[feature_index] <=threshold:
+            lX.append(row)
+            left_labels.append(labels[index])
+        else:
+            rX.append(row)
+            right_labels.append(labels[index])
+    return (np.array(lX),
+            np.array(left_labels),
+            np.array(rX),
+            np.array(right_labels))
 
 # Step 3 - split_score (not yet solved)
 # TODO: implement
