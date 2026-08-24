@@ -56,8 +56,35 @@ def split_score(parent_labels, left_labels, right_labels):
     score = parent_impurity - children_imputirity
     return score
 
-# Step 4 - best_split (not yet solved)
-# TODO: implement
+# Step 4 - best_split
+import numpy as np
+
+def best_split(features, labels, feature_indices):
+    best = {
+        'feature_index': None,
+        'threshold': None,
+        'score': 0.0
+    }
+    thresholds = []
+    # TODO: search feature_indices for the (feature, threshold) that best improves purity.
+    for idx in feature_indices:
+        threshold = []
+        sorted_features = np.sort(features[:, idx])
+        for row_index, value in enumerate(sorted_features):
+            if row_index == len(sorted_features) - 1:
+                continue
+            mean_value = np.mean([sorted_features[row_index], sorted_features[row_index+1]])
+            thresholds.append(mean_value)
+        for threshold in thresholds:
+            left_features, left_labels, right_features, right_labels = split_dataset(features, labels, idx, threshold)
+            if len(left_labels) == 0 or len(right_labels) ==0:
+                continue
+            score = split_score(labels, left_labels, right_labels)
+            if score > best['score']:
+                best['feature_index'] = idx
+                best['threshold'] = threshold
+                best['score'] = score
+    return best
 
 # Step 5 - should_stop (not yet solved)
 # TODO: implement
